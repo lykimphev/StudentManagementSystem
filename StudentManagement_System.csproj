@@ -8,34 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\v18\DocumentLayout.json" />
-    <Content Include="wwwroot\AdminLTE-3\.vs\VSWorkspaceState.json" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="wwwroot\AdminLTE-3\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\.github\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\.github\codeql\codeql-config.yml" />
-    <None Include="wwwroot\AdminLTE-3\.github\CONTRIBUTING.md" />
-    <None Include="wwwroot\AdminLTE-3\.github\dependabot.yml" />
-    <None Include="wwwroot\AdminLTE-3\.github\ISSUE_TEMPLATE\bug-report-for-adminlte-v3.1-x.md" />
-    <None Include="wwwroot\AdminLTE-3\.github\ISSUE_TEMPLATE\feature-request-for-adminlte-v4-x.md" />
-    <None Include="wwwroot\AdminLTE-3\.github\workflows\ci.yml" />
-    <None Include="wwwroot\AdminLTE-3\.github\workflows\codeql.yml" />
-    <None Include="wwwroot\AdminLTE-3\.github\workflows\docs.yml" />
-    <None Include="wwwroot\AdminLTE-3\.github\workflows\lint.yml" />
-    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\FileContentIndex\05c7469c-052b-45d7-8ccf-4b69315f89b6.vsidx" />
-    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\FileContentIndex\9fecaee6-7898-4804-935b-7df38414d377.vsidx" />
-    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3\v18\workspaceFileList.bin" />
-    <None Include="wwwroot\AdminLTE-3\.vs\slnx.sqlite" />
-    <None Include="wwwroot\AdminLTE-3\build\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\dist\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\docs\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\pages\.DS_Store" />
-    <None Include="wwwroot\AdminLTE-3\plugins\.DS_Store" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.31" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.31" />
