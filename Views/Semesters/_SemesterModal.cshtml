@@ -1,0 +1,51 @@
+@using StudentManagement_System.Dto.Request;
+@model SemesterReqDto
+
+<div class="modal fade" id="modalSemester">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Semester</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmSemester">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="YearId" class="font-weight-bold">Year</label>
+                        <select class="form-control" name="YearId" id="YearId" required>
+                            <option value="">-- Select Year --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SemesterNo" class="font-weight-bold">Semester No</label>
+                        <input type="text" class="form-control" placeholder="Enter Semester No (e.g. ឆមាសទី ១)" asp-for="SemesterNo" id="SemesterNo" maxlength="50" required />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="StartDate" class="font-weight-bold">Start Date</label>
+                            <input type="date" class="form-control" name="StartDate" id="StartDate" required />
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="EndDate" class="font-weight-bold">End Date</label>
+                            <input type="date" class="form-control" name="EndDate" id="EndDate" required />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmSemester">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@using StudentManagement_System.Dto.Request;
+@model RoomReqDto
+
+<div class="modal fade" id="modalRoom">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Room</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmRoom">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="BuildingId" class="font-weight-bold">Building</label>
+                        <select class="form-control" name="BuildingId" id="BuildingId" required>
+                            <option value="">-- Select Building --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Name" class="font-weight-bold">Room Name</label>
+                        <input type="text" class="form-control" placeholder="Enter Room Name" asp-for="Name" id="Name" maxlength="50" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmRoom">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

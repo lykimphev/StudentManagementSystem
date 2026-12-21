@@ -1,0 +1,98 @@
+/* 1. Table Custom Header */
+.table-custom-header {
+    background-color: #1f2d3d !important;
+    color: #ffffff !important;
+}
+
+/* 2. Table Row Hover Effect */
+.table-hover tbody tr:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* 3. Add New Button */
+.btn-custom-add {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-custom-add:hover {
+    background-color: #218838;
+    color: #ffffff;
+}
+
+/* 4. Pagination Style */
+.pagination {
+    display: flex;
+    gap: 6px;
+}
+
+.pagination .page-item .page-link {
+    border-radius: 6px !important;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 10px;
+    min-width: 42px;
+    text-align: center;
+    user-select: none;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease-in-out;
+}
+
+.pagination .page-item:not(.active):not(.disabled) .page-link:hover {
+    background-color: #f0f7ff;
+    border-color: #007bff;
+    color: #007bff;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0, 123, 255, 0.15);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+    border-color: #0056b3 !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.35);
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    color: #adb5bd;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* 5. Page Size Select Dropdown */
+#selectPageSize {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    padding-right: 28px !important;
+    padding-left: 12px !important;
+    border-radius: 6px !important;
+    border: 1px solid #ced4da;
+    color: #495057;
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+#selectPageSize:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* 6. Select2 Scrollable Dropdown (Show 5 items + scroll up/down) */
+.select2-container--bootstrap4 .select2-results > .select2-results__options {
+    max-height: 11.25rem;
+    overflow-y: auto;
+}

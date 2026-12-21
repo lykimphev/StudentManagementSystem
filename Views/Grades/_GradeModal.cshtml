@@ -1,0 +1,44 @@
+@using StudentManagement_System.Dto.Request;
+@model GradeReqDto
+
+<div class="modal fade" id="modalGrade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Grade</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmGrade">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="DegreeId" class="font-weight-bold">Degree</label>
+                        <select class="form-control" name="DegreeId" id="DegreeId" required>
+                            <option value="">-- Select Degree --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="EnglishName" class="font-weight-bold">Name English</label>
+                        <input type="text" class="form-control" placeholder="Enter English Name" asp-for="EnglishName" id="EnglishName" maxlength="50" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="KhmerName" class="font-weight-bold">Name Khmer</label>
+                        <input type="text" class="form-control" placeholder="Enter Khmer Name" asp-for="KhmerName" id="KhmerName" maxlength="50" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmGrade">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

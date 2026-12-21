@@ -1,0 +1,105 @@
+@model IEnumerable<StudentManagement_System.Models.Room>
+
+@{
+    ViewData["Title"] = "Room Management";
+}
+
+<div class="card card-outline shadow-sm" style="border-top: 3px solid #1f2d3d;">
+    <div class="card-header bg-white py-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="card-title m-0 font-weight-bold" style="color: #1f2d3d;">
+                <i class="fas fa-door-open mr-2"></i> ROOM MANAGEMENT
+            </h4>
+            <button type="button" id="btnNew" class="btn btn-custom-add btn-sm px-3 shadow-sm">
+                <i class="fas fa-plus mr-1"></i> Add New Room
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <!-- Top Controls: Dropdown & Search -->
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-6 d-flex align-items-center">
+                <label class="mb-0 font-weight-normal text-muted mr-2">Show</label>
+                <select id="selectPageSize" class="custom-select custom-select-sm form-control form-control-sm w-auto mr-2">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                </select>
+                <label class="mb-0 font-weight-normal text-muted">entries</label>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-md-end align-items-center mt-2 mt-md-0">
+                    <label class="mb-0 font-weight-normal text-muted mr-2">Search:</label>
+                    <div class="input-group input-group-sm" style="width: 220px;">
+                        <input type="text" id="inputSearch" class="form-control" placeholder="Search room..." />
+                        <div class="input-group-append">
+                            <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table id="tblRoom" class="table table-bordered table-hover text-nowrap mb-0">
+                <thead class="table-custom-header">
+                    <tr>
+                        <th style="width: 70px;" class="text-center align-middle">ID</th>
+                        <th class="align-middle">Room Name</th>
+                        <th class="align-middle">Building</th>
+                        <th style="width: 160px;" class="text-center align-middle">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tblBodyRoom">
+                    @if (Model != null && Model.Any())
+                    {
+                        int index = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr class="data-row">
+                                <td class="text-center align-middle font-weight-bold text-secondary">@index</td>
+                                <td class="align-middle room-name search">@item.Name</td>
+                                <td class="align-middle room-building search">@item.Building?.Name</td>
+                                <td class="text-center align-middle">
+                                    <button type="button" class="btn btn-warning btn-sm text-dark font-weight-bold mr-1" onclick="editRoom(@item.Id)">
+                                        <i class="fas fa-pencil-alt mr-1"></i> Edit
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm font-weight-bold" onclick="deleteRoom(@item.Id)">
+                                        <i class="fas fa-trash-alt mr-1"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            index++;
+                        }
+                    }
+                    else
+                    {
+                        <tr id="rowNoData">
+                            <td colspan="4" class="text-center py-4 text-muted">
+                                <i class="fas fa-folder-open fa-2x mb-2 d-block text-secondary"></i>
+                                No data available in table
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bottom Controls: Info & Pagination -->
+        <div class="row mt-3 align-items-center">
+            <div class="col-md-6 text-muted text-center text-md-left mb-2 mb-md-0" id="lblTableInfo"></div>
+            <div class="col-md-6">
+                <ul class="pagination pagination-sm m-0 justify-content-center justify-content-md-end" id="paginationControls"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Partial -->
+<partial name="_RoomModal" model="new StudentManagement_System.Dto.Request.RoomReqDto()" />
+
+@section Scripts {
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/room.js" asp-append-version="true"></script>
+}

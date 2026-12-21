@@ -1,0 +1,111 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = "_LoginRegisterLayout";
+}
+<div class="auth-container">
+    <!-- Icon Badge -->
+    <div class="auth-badge">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="12" height="17" rx="1.5" fill="white" />
+            <rect x="4.5" y="7" width="2" height="2" rx="0.4" fill="#1d61e9" />
+            <rect x="8.5" y="7" width="2" height="2" rx="0.4" fill="#1d61e9" />
+            <rect x="4.5" y="11" width="2" height="2" rx="0.4" fill="#1d61e9" />
+            <rect x="8.5" y="11" width="2" height="2" rx="0.4" fill="#1d61e9" />
+            <path d="M6.5 21V17H9.5V21H6.5Z" fill="#1d61e9" />
+            <circle cx="18" cy="11" r="2.5" fill="white" />
+            <path d="M14.5 18.5C14.5 16.5 16 15 18 15C20 15 21.5 16.5 21.5 18.5V21H14.5V18.5Z" fill="white" />
+        </svg>
+    </div>
+
+    <!-- Title & Subtitle -->
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-subtitle">Sign in to start your session</p>
+
+    <!-- Login Form -->
+    <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
+
+        <!-- Username / Email -->
+        <div class="form-group mb-3">
+            <label asp-for="Input.Email" class="auth-label">Username</label>
+            <div class="auth-input-wrapper">
+                <i class="fas fa-user input-icon-left"></i>
+                <input asp-for="Input.Email" class="auth-input" placeholder="Enter your username" autocomplete="username" aria-required="true" />
+            </div>
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group mb-3">
+            <label asp-for="Input.Password" class="auth-label">Password</label>
+            <div class="auth-input-wrapper">
+                <i class="fas fa-lock input-icon-left"></i>
+                <input asp-for="Input.Password" id="passwordInput" class="auth-input has-right-icon" placeholder="Enter your password" autocomplete="current-password" aria-required="true" />
+                <button type="button" id="togglePasswordBtn" class="input-icon-right" aria-label="Toggle password visibility">
+                    <i id="togglePasswordIcon" class="far fa-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="auth-remember">
+            <input type="checkbox" id="remember" asp-for="Input.RememberMe" />
+            <label for="remember">Remember me</label>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="login-submit" type="submit" class="auth-btn-primary">
+            <span>Sign In</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+            <span>- OR -</span>
+        </div>
+
+        <!-- Social Buttons -->
+        <a href="#" class="auth-social-btn auth-social-fb">
+            <i class="fab fa-facebook mr-2"></i> Sign in using Facebook
+        </a>
+        <a href="#" class="auth-social-btn auth-social-google">
+            <i class="fab fa-google-plus mr-2"></i> Sign in using Google+
+        </a>
+
+        <!-- Footer Links -->
+        <div class="auth-footer-links">
+            <a id="forgot-password" asp-page="./ForgotPassword">I forgot my password</a>
+            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register a new membership</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toggleBtn = document.getElementById("togglePasswordBtn");
+            var passwordInput = document.getElementById("passwordInput");
+            var toggleIcon = document.getElementById("togglePasswordIcon");
+
+            if (toggleBtn && passwordInput && toggleIcon) {
+                toggleBtn.addEventListener("click", function () {
+                    var isPassword = passwordInput.getAttribute("type") === "password";
+                    if (isPassword) {
+                        passwordInput.setAttribute("type", "text");
+                        toggleIcon.classList.remove("fa-eye");
+                        toggleIcon.classList.add("fa-eye-slash");
+                    } else {
+                        passwordInput.setAttribute("type", "password");
+                        toggleIcon.classList.remove("fa-eye-slash");
+                        toggleIcon.classList.add("fa-eye");
+                    }
+                });
+            }
+        });
+    </script>
+}

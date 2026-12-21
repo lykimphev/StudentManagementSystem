@@ -1,0 +1,155 @@
+<!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a asp-controller="Home" asp-action="Index" class="brand-link">
+      <img src="/AdminLTE-3/dist/img/AdminLTELogo.png" alt="Student Management Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light">Student Management</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item">
+            <a asp-controller="Home" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Home" ? "active" : "")">
+              <i class="nav-icon fas fa-home"></i>
+              <p>
+                Home
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Degrees" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Degree" ? "active" : "")">
+              <i class="nav-icon fas fa-graduation-cap"></i>
+              <p>
+                Degree
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Grades" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Grade" ? "active" : "")">
+              <i class="nav-icon fas fa-layer-group"></i>
+              <p>
+                Grade
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Promotions" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Promotion" ? "active" : "")">
+              <i class="nav-icon fas fa-calendar-alt"></i>
+              <p>
+                Promotion
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Years" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Year" ? "active" : "")">
+              <i class="nav-icon fas fa-calendar"></i>
+              <p>
+                Year
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Semesters" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Semester" ? "active" : "")">
+              <i class="nav-icon fas fa-book-open"></i>
+              <p>
+                Semester
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Students" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Student" ? "active" : "")">
+              <i class="nav-icon fas fa-user-graduate"></i>
+              <p>
+                Student
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Enrollments" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Enrollment" ? "active" : "")">
+              <i class="nav-icon fas fa-user-check"></i>
+              <p>
+                Enrollment
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Teachers" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Teacher" ? "active" : "")">
+              <i class="nav-icon fas fa-chalkboard-teacher"></i>
+              <p>
+                Teacher
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="StudyTimes" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "StudyTime" ? "active" : "")">
+              <i class="nav-icon fas fa-clock"></i>
+              <p>
+                Study Time
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Buildings" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Building" ? "active" : "")">
+              <i class="nav-icon fas fa-building"></i>
+              <p>
+                Building
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Rooms" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Room" ? "active" : "")">
+              <i class="nav-icon fas fa-door-open"></i>
+              <p>
+                Room
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Groups" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Group" ? "active" : "")">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                Group
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="StudentGroups" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "StudentGroup" ? "active" : "")">
+              <i class="nav-icon fas fa-user-friends"></i>
+              <p>
+                Student Group
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="SubjectGroups" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "SubjectGroup" ? "active" : "")">
+              <i class="nav-icon fas fa-folder"></i>
+              <p>
+                Subject Group
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Subjects" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Subject" ? "active" : "")">
+              <i class="nav-icon fas fa-book"></i>
+              <p>
+                Subject
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a asp-controller="Scores" asp-action="Index" class="nav-link @(ViewData["Active"]?.ToString() == "Score" ? "active" : "")">
+              <i class="nav-icon fas fa-star"></i>
+              <p>
+                Score
+              </p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>

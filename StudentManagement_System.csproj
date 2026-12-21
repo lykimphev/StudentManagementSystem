@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-StudentManagement_System-ec63c79c-d6d1-4a25-9251-872df767efae</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\v18\DocumentLayout.json" />
+    <Content Include="wwwroot\AdminLTE-3\.vs\VSWorkspaceState.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\AdminLTE-3\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\.github\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\.github\codeql\codeql-config.yml" />
+    <None Include="wwwroot\AdminLTE-3\.github\CONTRIBUTING.md" />
+    <None Include="wwwroot\AdminLTE-3\.github\dependabot.yml" />
+    <None Include="wwwroot\AdminLTE-3\.github\ISSUE_TEMPLATE\bug-report-for-adminlte-v3.1-x.md" />
+    <None Include="wwwroot\AdminLTE-3\.github\ISSUE_TEMPLATE\feature-request-for-adminlte-v4-x.md" />
+    <None Include="wwwroot\AdminLTE-3\.github\workflows\ci.yml" />
+    <None Include="wwwroot\AdminLTE-3\.github\workflows\codeql.yml" />
+    <None Include="wwwroot\AdminLTE-3\.github\workflows\docs.yml" />
+    <None Include="wwwroot\AdminLTE-3\.github\workflows\lint.yml" />
+    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\FileContentIndex\05c7469c-052b-45d7-8ccf-4b69315f89b6.vsidx" />
+    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3.slnx\FileContentIndex\9fecaee6-7898-4804-935b-7df38414d377.vsidx" />
+    <None Include="wwwroot\AdminLTE-3\.vs\AdminLTE-3\v18\workspaceFileList.bin" />
+    <None Include="wwwroot\AdminLTE-3\.vs\slnx.sqlite" />
+    <None Include="wwwroot\AdminLTE-3\build\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\dist\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\docs\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\pages\.DS_Store" />
+    <None Include="wwwroot\AdminLTE-3\plugins\.DS_Store" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.31" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.31" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.31" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.31" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.31" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.31">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.31" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.31">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>

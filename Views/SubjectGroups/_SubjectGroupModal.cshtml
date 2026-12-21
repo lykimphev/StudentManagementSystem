@@ -1,0 +1,32 @@
+@using StudentManagement_System.Dto.Request;
+@model SubjectGroupReqDto
+
+<div class="modal fade" id="modalSubjectGroup">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Subject Group</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmSubjectGroup">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="Name" class="font-weight-bold">Subject Group Name</label>
+                        <input type="text" class="form-control" placeholder="Enter Subject Group Name" asp-for="Name" id="Name" maxlength="50" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmSubjectGroup">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

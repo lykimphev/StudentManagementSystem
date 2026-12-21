@@ -1,0 +1,41 @@
+@using StudentManagement_System.Dto.Request;
+@model StudentGroupReqDto
+
+<div class="modal fade" id="modalStudentGroup">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add Student to Group</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmStudentGroup">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="GroupId" class="font-weight-bold">Group</label>
+                        <select class="form-control" name="GroupId" id="GroupId" required>
+                            <option value="">-- Select Group --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="StudentId" class="font-weight-bold">Student</label>
+                        <select class="form-control" name="StudentId" id="StudentId" required>
+                            <option value="">-- Select Student --</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmStudentGroup">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

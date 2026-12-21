@@ -1,0 +1,60 @@
+@using StudentManagement_System.Dto.Request;
+@model GroupReqDto
+
+<div class="modal fade" id="modalGroup">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Group</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmGroup">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" id="Id" value="0" />
+
+                    <div class="form-group">
+                        <label for="Name" class="font-weight-bold">Group Name</label>
+                        <input type="text" class="form-control" placeholder="Enter Group Name" asp-for="Name" id="Name" maxlength="50" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SemesterId" class="font-weight-bold">Semester</label>
+                        <select class="form-control" name="SemesterId" id="SemesterId" required>
+                            <option value="">-- Select Semester --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="TeacherId" class="font-weight-bold">Teacher</label>
+                        <select class="form-control" name="TeacherId" id="TeacherId" required>
+                            <option value="">-- Select Teacher --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="StudyTimeId" class="font-weight-bold">Study Time</label>
+                        <select class="form-control" name="StudyTimeId" id="StudyTimeId" required>
+                            <option value="">-- Select Study Time --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="RoomId" class="font-weight-bold">Room</label>
+                        <select class="form-control" name="RoomId" id="RoomId" required>
+                            <option value="">-- Select Room --</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmGroup">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

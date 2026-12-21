@@ -1,0 +1,72 @@
+<div class="modal fade" id="modalStudent">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-navy text-white">
+                <h4 class="modal-title font-weight-bold">Add New Student</h4>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="frmStudent">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ID" id="Id" value="0" />
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="StudentCode">Student Code</label>
+                            <input type="text" class="form-control" name="StudentCode" id="StudentCode" maxlength="20" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Gender">Gender</label>
+                            <select class="form-control" name="Gender" id="Gender" required>
+                                <option value="">-- Select Gender --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="EnglishName">Name English</label>
+                            <input type="text" class="form-control" name="EnglishName" id="EnglishName" maxlength="50" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="KhmerName">Name Khmer</label>
+                            <input type="text" class="form-control" name="KhmerName" id="KhmerName" maxlength="50" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="DOB">Date of Birth</label>
+                            <input type="date" class="form-control" name="DOB" id="DOB" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Phone">Phone</label>
+                            <input type="text" class="form-control" name="Phone" id="Phone" maxlength="20" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="POB">Place of Birth</label>
+                            <input type="text" class="form-control" name="POB" id="POB" maxlength="100" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="Major">Major</label>
+                            <input type="text" class="form-control" name="Major" id="Major" maxlength="50" />
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="Photo">Photo (.jpg, .png, max 5MB)</label>
+                            <input type="file" class="form-control-file" name="Photo" id="Photo" accept=".jpg,.jpeg,.png" />
+                            <img id="imgPreview" alt="Preview" width="100" class="img-thumbnail mt-2 d-none" />
+                            <div class="form-check mt-2 d-none" id="divRemovePhoto">
+                                <input type="checkbox" class="form-check-input" name="RemovePhoto" id="RemovePhoto" value="true" />
+                                <label class="form-check-label" for="RemovePhoto">Remove photo</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btnSubmit" class="btn btn-primary font-weight-bold" form="frmStudent">
+                    <i class="fas fa-save mr-1"></i> Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

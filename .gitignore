@@ -1,0 +1,17 @@
+## Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pubxml
+Properties/PublishProfiles/
+
+## Secrets / Local Configs (NEVER push to GitHub)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+## OS files
+.DS_Store
+Thumbs.db

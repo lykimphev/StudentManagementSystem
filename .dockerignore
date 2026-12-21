@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.git/
+Properties/PublishProfiles/
+appsettings.Production.json
+appsettings.Development.json
+**/bin/
+**/obj/
+**/.vs/
+**/.git/
