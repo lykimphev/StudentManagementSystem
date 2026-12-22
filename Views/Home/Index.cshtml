@@ -1,8 +1,235 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using StudentManagement_System.Models
+@{
+    ViewData["Title"] = "Dashboard";
+    var recentStudents = ViewBag.RecentStudents as List<Student> ?? new List<Student>();
+    var recentEnrollments = ViewBag.RecentEnrollments as List<Enrollment> ?? new List<Enrollment>();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Welcome Hero Banner -->
+<div class="card border-0 shadow-sm mb-4 dashboard-hero text-white">
+    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+        <div>
+            <h3 class="font-weight-bold mb-1">
+                <i class="fas fa-graduation-cap mr-2"></i> Student Management System
+            </h3>
+            <p class="mb-0 opacity-75">
+                Welcome back, <strong>@User.Identity?.Name</strong> — manage students, classes, subjects, and scores in one place.
+            </p>
+        </div>
+        <div class="mt-3 mt-md-0 d-flex flex-wrap gap-2">
+            <a asp-controller="Students" asp-action="Index" class="btn btn-light btn-sm font-weight-bold text-primary mr-2 mb-1 shadow-sm">
+                <i class="fas fa-user-plus mr-1"></i> Students
+            </a>
+            <a asp-controller="Enrollments" asp-action="Index" class="btn btn-outline-light btn-sm font-weight-bold mr-2 mb-1">
+                <i class="fas fa-clipboard-list mr-1"></i> Enrollments
+            </a>
+            <a asp-controller="Scores" asp-action="Index" class="btn btn-outline-light btn-sm font-weight-bold mb-1">
+                <i class="fas fa-star mr-1"></i> Scores
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Primary KPI Cards -->
+<div class="row">
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-gradient-info shadow-sm dashboard-stat-card">
+            <div class="inner">
+                <h3>@ViewBag.TotalStudents</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <a asp-controller="Students" asp-action="Index" class="small-box-footer">
+                Manage Students <i class="fas fa-arrow-circle-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-gradient-success shadow-sm dashboard-stat-card">
+            <div class="inner">
+                <h3>@ViewBag.TotalTeachers</h3>
+                <p>Total Teachers</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <a asp-controller="Teachers" asp-action="Index" class="small-box-footer">
+                Manage Teachers <i class="fas fa-arrow-circle-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-gradient-warning shadow-sm dashboard-stat-card">
+            <div class="inner text-white">
+                <h3>@ViewBag.TotalGroups</h3>
+                <p>Active Groups</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <a asp-controller="Groups" asp-action="Index" class="small-box-footer text-white">
+                Manage Groups <i class="fas fa-arrow-circle-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-gradient-danger shadow-sm dashboard-stat-card">
+            <div class="inner">
+                <h3>@ViewBag.TotalSubjects</h3>
+                <p>Total Subjects</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <a asp-controller="Subjects" asp-action="Index" class="small-box-footer">
+                Manage Subjects <i class="fas fa-arrow-circle-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Secondary Mini Info Boxes -->
+<div class="row mb-2">
+    <div class="col-md-3 col-sm-6 col-12">
+        <a asp-controller="Degrees" asp-action="Index" class="text-dark text-decoration-none">
+            <div class="info-box shadow-sm dashboard-stat-card">
+                <span class="info-box-icon bg-navy elevation-1"><i class="fas fa-graduation-cap"></i></span>
+                <div class="info-box-content">
+                    <span class="info-box-text text-muted">Degrees</span>
+                    <span class="info-box-number h5 mb-0">@ViewBag.TotalDegrees</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-sm-6 col-12">
+        <a asp-controller="Enrollments" asp-action="Index" class="text-dark text-decoration-none">
+            <div class="info-box shadow-sm dashboard-stat-card">
+                <span class="info-box-icon bg-indigo elevation-1"><i class="fas fa-file-signature"></i></span>
+                <div class="info-box-content">
+                    <span class="info-box-text text-muted">Enrollments</span>
+                    <span class="info-box-number h5 mb-0">@ViewBag.TotalEnrollments</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-sm-6 col-12">
+        <a asp-controller="Rooms" asp-action="Index" class="text-dark text-decoration-none">
+            <div class="info-box shadow-sm dashboard-stat-card">
+                <span class="info-box-icon bg-teal elevation-1"><i class="fas fa-door-open"></i></span>
+                <div class="info-box-content">
+                    <span class="info-box-text text-muted">Rooms</span>
+                    <span class="info-box-number h5 mb-0">@ViewBag.TotalRooms</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3 col-sm-6 col-12">
+        <a asp-controller="Scores" asp-action="Index" class="text-dark text-decoration-none">
+            <div class="info-box shadow-sm dashboard-stat-card">
+                <span class="info-box-icon bg-purple elevation-1"><i class="fas fa-star"></i></span>
+                <div class="info-box-content">
+                    <span class="info-box-text text-muted">Score Records</span>
+                    <span class="info-box-number h5 mb-0">@ViewBag.TotalScores</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Recent Activity Tables -->
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card card-outline shadow-sm" style="border-top: 3px solid #1f2d3d;">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title m-0 font-weight-bold">
+                    <i class="fas fa-user-graduate mr-2 text-info"></i> Recent Students
+                </h5>
+                <a asp-controller="Students" asp-action="Index" class="btn btn-sm btn-outline-primary ml-auto">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 text-nowrap">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Code</th>
+                                <th>English Name</th>
+                                <th>Khmer Name</th>
+                                <th>Gender</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (recentStudents.Any())
+                            {
+                                foreach (var s in recentStudents)
+                                {
+                                    <tr>
+                                        <td><span class="badge badge-info">@s.StudentCode</span></td>
+                                        <td class="font-weight-semibold">@s.EnglishName</td>
+                                        <td>@s.KhmerName</td>
+                                        <td>@s.Gender</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No students yet</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card card-outline shadow-sm" style="border-top: 3px solid #1f2d3d;">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title m-0 font-weight-bold">
+                    <i class="fas fa-file-signature mr-2 text-success"></i> Recent Enrollments
+                </h5>
+                <a asp-controller="Enrollments" asp-action="Index" class="btn btn-sm btn-outline-primary ml-auto">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 text-nowrap">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Student</th>
+                                <th>Grade</th>
+                                <th>Promotion</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (recentEnrollments.Any())
+                            {
+                                foreach (var e in recentEnrollments)
+                                {
+                                    <tr>
+                                        <td class="font-weight-semibold">@e.Student?.EnglishName</td>
+                                        <td>@e.Grade?.EnglishName</td>
+                                        <td>@e.Promotion?.PromotionNo</td>
+                                        <td>@e.Date.ToString("yyyy-MM-dd")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No enrollments yet</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

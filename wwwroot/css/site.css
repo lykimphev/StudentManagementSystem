@@ -96,3 +96,45 @@
     max-height: 11.25rem;
     overflow-y: auto;
 }
+
+/* Modern Typography & Global Polish */
+body {
+    font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+    background-color: #f4f6f9;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Dashboard Hero & Stat Cards */
+.dashboard-hero {
+    background: linear-gradient(135deg, #1f2d3d 0%, #1d61e9 100%);
+    border-radius: 12px;
+}
+
+.dashboard-stat-card {
+    border-radius: 10px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(31, 45, 61, 0.15) !important;
+}
+
+.nav-sidebar .nav-link.active {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.35);
+}
