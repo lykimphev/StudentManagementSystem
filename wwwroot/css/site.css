@@ -142,28 +142,16 @@ body {
 /* Smooth AdminLTE sidebar collapse/expand animation & prevent wrapping */
 .main-sidebar .nav-sidebar .nav-link {
     white-space: nowrap !important;
-    overflow: hidden;
 }
 
 .main-sidebar .nav-sidebar .nav-link > p {
     white-space: nowrap !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .main-sidebar .brand-link {
     white-space: nowrap;
-    overflow: hidden;
 }
 
 .main-sidebar .brand-text {
     font-size: 0.95rem !important;
-}
-
-.main-sidebar .nav-sidebar .nav-treeview {
-    overflow: hidden;
-}
-
-body.sidebar-collapse .main-sidebar:not(:hover) .nav-treeview {
-    display: none !important;
 }
