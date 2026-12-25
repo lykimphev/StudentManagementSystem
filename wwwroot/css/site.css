@@ -139,19 +139,6 @@ body {
     box-shadow: 0 2px 8px rgba(0, 123, 255, 0.35);
 }
 
-/* Smooth AdminLTE sidebar collapse/expand animation & prevent wrapping */
-.main-sidebar .nav-sidebar .nav-link {
-    white-space: nowrap !important;
-}
-
-.main-sidebar .nav-sidebar .nav-link > p {
-    white-space: nowrap !important;
-}
-
-.main-sidebar .brand-link {
-    white-space: nowrap;
-}
-
 .main-sidebar .brand-text {
     font-size: 0.95rem !important;
 }
