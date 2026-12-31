@@ -376,3 +376,186 @@ body {
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1) !important;
 }
+
+/* Hide stray horizontal scrollbar on sidebar */
+.modern-sidebar .sidebar {
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   Clean Modern Light Dashboard Components
+   ========================================================= */
+.saas-page-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.025em;
+}
+
+.saas-page-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.saas-btn-secondary {
+    background-color: var(--surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.42rem 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.saas-btn-secondary:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: var(--text-main);
+}
+
+.saas-kpi-card {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.saas-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+.saas-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.saas-kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin: 0.35rem 0 0.5rem;
+}
+
+.saas-kpi-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.saas-kpi-link:hover {
+    color: var(--accent-hover);
+    text-decoration: none;
+}
+
+.saas-icon-pill {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.saas-icon-indigo { background-color: #eef2ff; color: #4f46e5; }
+.saas-icon-emerald { background-color: #ecfdf5; color: #059669; }
+.saas-icon-amber { background-color: #fffbeb; color: #d97706; }
+.saas-icon-rose { background-color: #fef2f2; color: #e11d48; }
+
+.saas-mini-card {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.saas-mini-card:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+.saas-mini-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background-color: #f1f5f9;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.saas-mini-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.saas-mini-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.saas-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.saas-soft-badge {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.74rem;
+    padding: 0.35em 0.65em;
+    border-radius: 6px;
+}
+
+.saas-quick-item {
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.saas-quick-item:hover {
+    background-color: #f8fafc;
+    text-decoration: none;
+}
+
+.saas-quick-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.saas-quick-desc {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.saas-table td {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    vertical-align: middle;
+}
+
+.saas-empty-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
