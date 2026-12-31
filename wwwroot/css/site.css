@@ -615,3 +615,27 @@ body {
     border-color: #dc2626;
     color: #ffffff;
 }
+
+/* =========================================================
+   Identity Account Manage Navigation
+   ========================================================= */
+.manage-nav .nav-link {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 2px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.manage-nav .nav-link:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+}
+
+.manage-nav .nav-link.active {
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+}

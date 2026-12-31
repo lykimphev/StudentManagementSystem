@@ -1,5 +1,5 @@
 @{
-    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout != null)
     {
         Layout = parentLayout.ToString();
     }
@@ -9,17 +9,24 @@
     }
 }
 
-<h1>Manage your account</h1>
+<div class="mb-4">
+    <h2 class="saas-page-heading mb-1">Account Settings</h2>
+    <p class="saas-page-subtitle mb-0">Manage your profile, security settings, and personal data.</p>
+</div>
 
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
+<div class="row">
+    <div class="col-lg-3 col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body p-2">
+                <partial name="_ManageNav" />
+            </div>
         </div>
-        <div class="col-md-9">
-            @RenderBody()
+    </div>
+    <div class="col-lg-9 col-md-8 mb-3">
+        <div class="card">
+            <div class="card-body p-4">
+                @RenderBody()
+            </div>
         </div>
     </div>
 </div>
