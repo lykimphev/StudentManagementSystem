@@ -1,144 +1,378 @@
-/* 1. Table Custom Header */
-.table-custom-header {
-    background-color: #1f2d3d !important;
+/* =========================================================
+   Clean Modern Light Design System (Stripe / Linear style)
+   ========================================================= */
+:root {
+    --bg-canvas: #f8fafc;
+    --surface: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+.content-wrapper {
+    background-color: var(--bg-canvas) !important;
+}
+
+.content-header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   Modern Light Sidebar
+   ========================================================= */
+.modern-sidebar {
+    background-color: var(--surface) !important;
+    border-right: 1px solid var(--border-color);
+}
+
+.modern-brand-link {
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 0.85rem 1rem !important;
+    height: 57px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-badge-svg {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+}
+
+.modern-sidebar .brand-text {
+    color: var(--text-main) !important;
+    font-weight: 700 !important;
+    font-size: 1.02rem !important;
+    letter-spacing: -0.02em;
+}
+
+.modern-nav-header {
+    font-size: 0.68rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted) !important;
+    padding: 0.5rem 0.75rem 0.35rem !important;
+}
+
+.modern-nav .nav-item {
+    margin-bottom: 2px;
+}
+
+.modern-nav .nav-link {
+    color: var(--text-secondary) !important;
+    border-radius: 8px !important;
+    font-size: 0.89rem;
+    font-weight: 500;
+    padding: 0.55rem 0.75rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.modern-nav .nav-link .nav-icon {
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-right: 0.55rem;
+    transition: color 0.15s ease;
+}
+
+.modern-nav .nav-link:hover {
+    background-color: #f1f5f9 !important;
+    color: var(--text-main) !important;
+}
+
+.modern-nav .nav-link:hover .nav-icon {
+    color: var(--accent) !important;
+}
+
+.modern-nav .nav-link.active {
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.modern-nav .nav-link.active .nav-icon {
+    color: var(--accent) !important;
+}
+
+/* Sub-menu (treeview) styling */
+.modern-nav .nav-treeview {
+    margin-top: 2px;
+    padding-left: 0.45rem;
+}
+
+.modern-nav .nav-treeview .nav-link {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
+    color: #64748b !important;
+}
+
+.modern-nav .nav-treeview .nav-link.active {
+    background-color: var(--accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28) !important;
+}
+
+.modern-nav .nav-treeview .nav-link.active .nav-icon {
     color: #ffffff !important;
 }
 
-/* 2. Table Row Hover Effect */
-.table-hover tbody tr:hover {
-    background-color: #f1f5f9 !important;
+.modern-nav .nav-link > p > .right {
+    font-size: 0.68rem;
+    top: 0.85rem;
+    color: var(--text-muted);
 }
 
-/* 3. Add New Button */
+/* =========================================================
+   Modern Light Navbar
+   ========================================================= */
+.modern-navbar {
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    min-height: 57px;
+    padding: 0.4rem 1rem;
+}
+
+.modern-icon-btn {
+    color: var(--text-secondary) !important;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.modern-icon-btn:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main) !important;
+}
+
+.navbar-page-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* =========================================================
+   Cards & Modals
+   ========================================================= */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+.card-outline {
+    border-top: 1px solid var(--border-color) !important;
+}
+
+.card-header {
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.modal-content {
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+}
+
+.modal-header {
+    background-color: var(--surface) !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--border-color);
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.modal-header .close {
+    color: var(--text-secondary) !important;
+    opacity: 0.7;
+}
+
+.modal-header.bg-navy {
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+}
+
+.modal-header.bg-navy .close {
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   Tables (Clean Modern Light)
+   ========================================================= */
+.table-custom-header {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+}
+
+.table-custom-header th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-color: var(--border-color) !important;
+    padding: 0.8rem 0.75rem;
+}
+
+.table-bordered {
+    border-color: var(--border-color) !important;
+}
+
+.table-bordered td,
+.table-bordered th {
+    border-color: var(--border-color) !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+/* =========================================================
+   Buttons & Inputs
+   ========================================================= */
 .btn-custom-add {
-    background-color: #28a745;
-    border-color: #28a745;
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    border: none;
     color: #ffffff;
     font-weight: 600;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-custom-add:hover {
-    background-color: #218838;
+    background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 100%);
     color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
 }
 
-/* 4. Pagination Style */
+.form-control {
+    border-color: var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+/* =========================================================
+   Pagination
+   ========================================================= */
 .pagination {
     display: flex;
     gap: 6px;
 }
 
 .pagination .page-item .page-link {
-    border-radius: 6px !important;
-    border: 1px solid #dee2e6;
-    color: #495057;
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
     font-weight: 600;
     font-size: 13px;
     padding: 6px 10px;
     min-width: 42px;
     text-align: center;
     user-select: none;
-    background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    transition: all 0.2s ease-in-out;
+    background-color: var(--surface);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: all 0.15s ease;
 }
 
 .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
-    background-color: #f0f7ff;
-    border-color: #007bff;
-    color: #007bff;
-    transform: translateY(-2px);
-    box-shadow: 0 3px 6px rgba(0, 123, 255, 0.15);
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .pagination .page-item.active .page-link {
-    background: linear-gradient(135deg, #007bff, #0056b3) !important;
-    border-color: #0056b3 !important;
+    background: linear-gradient(135deg, #4f46e5, #2563eb) !important;
+    border-color: transparent !important;
     color: #ffffff !important;
-    font-weight: bold;
-    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.35);
+    box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
 }
 
 .pagination .page-item.disabled .page-link {
-    background-color: #f8f9fa;
-    border-color: #e9ecef;
-    color: #adb5bd;
+    background-color: #f8fafc;
+    border-color: var(--border-color);
+    color: #cbd5e1;
     cursor: not-allowed;
     box-shadow: none;
 }
 
-/* 5. Page Size Select Dropdown */
+/* Page Size Select Dropdown */
 #selectPageSize {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 12px;
     padding-right: 28px !important;
     padding-left: 12px !important;
-    border-radius: 6px !important;
-    border: 1px solid #ced4da;
-    color: #495057;
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
     cursor: pointer;
-    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 #selectPageSize:focus {
-    border-color: #80bdff;
+    border-color: var(--accent);
     outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
 }
 
-/* 6. Select2 Scrollable Dropdown (Show 5 items + scroll up/down) */
+/* Select2 Scrollable Dropdown (Show 5 items + scroll) */
 .select2-container--bootstrap4 .select2-results > .select2-results__options {
     max-height: 11.25rem;
     overflow-y: auto;
 }
 
-/* Modern Typography & Global Polish */
-body {
-    font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
-    background-color: #f4f6f9;
-}
-
-.card {
-    border-radius: 10px;
-}
-
-.modal-content {
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-}
-
-.modal-header {
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-}
-
 /* Dashboard Hero & Stat Cards */
 .dashboard-hero {
-    background: linear-gradient(135deg, #1f2d3d 0%, #1d61e9 100%);
-    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    border-radius: 14px;
+    border: none !important;
 }
 
 .dashboard-stat-card {
-    border-radius: 10px;
+    border-radius: 12px;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .dashboard-stat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(31, 45, 61, 0.15) !important;
-}
-
-.nav-sidebar .nav-link.active {
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.35);
-}
-
-.main-sidebar .brand-text {
-    font-size: 0.95rem !important;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1) !important;
 }

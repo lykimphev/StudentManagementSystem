@@ -7,34 +7,48 @@
 }
 
 <!-- Main Sidebar Container -->
-<aside class="main-sidebar sidebar-dark-primary elevation-4">
+<aside class="main-sidebar modern-sidebar elevation-0">
   <!-- Brand Logo -->
-  <a asp-controller="Home" asp-action="Index" class="brand-link">
-    <img src="/AdminLTE-3/dist/img/AdminLTELogo.png" alt="Student Management Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-    <span class="brand-text font-weight-light" style="font-size: 1rem;">Student Management</span>
+  <a asp-controller="Home" asp-action="Index" class="brand-link modern-brand-link d-flex align-items-center">
+    <span class="brand-badge-svg mr-2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="4" width="12" height="17" rx="1.5" fill="white" />
+        <rect x="4.5" y="7" width="2" height="2" rx="0.4" fill="#4f46e5" />
+        <rect x="8.5" y="7" width="2" height="2" rx="0.4" fill="#4f46e5" />
+        <rect x="4.5" y="11" width="2" height="2" rx="0.4" fill="#4f46e5" />
+        <rect x="8.5" y="11" width="2" height="2" rx="0.4" fill="#4f46e5" />
+        <path d="M6.5 21V17H9.5V21H6.5Z" fill="#4f46e5" />
+        <circle cx="18" cy="11" r="2.5" fill="white" />
+        <path d="M14.5 18.5C14.5 16.5 16 15 18 15C20 15 21.5 16.5 21.5 18.5V21H14.5V18.5Z" fill="white" />
+      </svg>
+    </span>
+    <span class="brand-text">Student MS</span>
   </a>
 
   <!-- Sidebar -->
-  <div class="sidebar">
-    <!-- Sidebar Menu -->
-    <nav class="mt-2">
-      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+  <div class="sidebar px-2">
+    <nav class="mt-3">
+      <ul class="nav nav-pills nav-sidebar flex-column modern-nav" data-widget="treeview" role="menu" data-accordion="false">
+
+        <li class="nav-header modern-nav-header">Overview</li>
 
         <!-- Home -->
         <li class="nav-item">
           <a asp-controller="Home" asp-action="Index" class="nav-link @(active == "Home" ? "active" : "")">
-            <i class="nav-icon fas fa-home"></i>
-            <p>Home</p>
+            <i class="nav-icon fas fa-th-large"></i>
+            <p>Dashboard</p>
           </a>
         </li>
+
+        <li class="nav-header modern-nav-header mt-2">Management</li>
 
         <!-- 1. Academic Setup -->
         <li class="nav-item @(isAcademic ? "menu-open" : "")">
           <a href="#" class="nav-link @(isAcademic ? "active" : "")">
             <i class="nav-icon fas fa-university"></i>
             <p>
-              Academic Setup
-              <i class="right fas fa-angle-left"></i>
+              Academic
+              <i class="right fas fa-chevron-left"></i>
             </p>
           </a>
           <ul class="nav nav-treeview">
@@ -82,8 +96,8 @@
           <a href="#" class="nav-link @(isStudentClass ? "active" : "")">
             <i class="nav-icon fas fa-user-graduate"></i>
             <p>
-              Students & Classes
-              <i class="right fas fa-angle-left"></i>
+              Students
+              <i class="right fas fa-chevron-left"></i>
             </p>
           </a>
           <ul class="nav nav-treeview">
@@ -119,8 +133,8 @@
           <a href="#" class="nav-link @(isStaffFacility ? "active" : "")">
             <i class="nav-icon fas fa-building"></i>
             <p>
-              Staff & Facilities
-              <i class="right fas fa-angle-left"></i>
+              Staff & Rooms
+              <i class="right fas fa-chevron-left"></i>
             </p>
           </a>
           <ul class="nav nav-treeview">
@@ -150,8 +164,8 @@
           <a href="#" class="nav-link @(isSubjectScore ? "active" : "")">
             <i class="nav-icon fas fa-book"></i>
             <p>
-              Subjects & Scores
-              <i class="right fas fa-angle-left"></i>
+              Subjects
+              <i class="right fas fa-chevron-left"></i>
             </p>
           </a>
           <ul class="nav nav-treeview">
